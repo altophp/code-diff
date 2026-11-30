@@ -47,25 +47,28 @@ final class UnifiedParser
         $hunks = [];
         /** @var list<Edit> $currentEdits */
         $currentEdits = [];
+        /** @var int $expectedOld */
         $expectedOld = 0;
+        /** @var int $expectedNew */
         $expectedNew = 0;
         $oldStart = 0;
         $oldLen = 0;
         $newStart = 0;
         $newLen = 0;
+        /** @var int $seenOld */
         $seenOld = 0;
+        /** @var int $seenNew */
         $seenNew = 0;
         $oldHasTrailingNewline = true;
         $newHasTrailingNewline = true;
+        /** @var bool $inHunk */
         $inHunk = false;
 
         $finishHunk = function () use (&$hunks, &$currentEdits, &$oldStart, &$newStart, &$seenOld, &$seenNew, &$expectedOld, &$expectedNew, &$inHunk) {
-            // @phpstan-ignore-next-line
             if (!$inHunk) {
                 return;
             }
 
-            // @phpstan-ignore-next-line
             if ($seenOld !== $expectedOld || $seenNew !== $expectedNew) {
                 throw new ParseException(sprintf('Hunk header counts do not match body (expected -%d,+%d, got -%d,+%d)', $expectedOld, $expectedNew, $seenOld, $seenNew));
             }
