@@ -82,8 +82,10 @@ printf("%s -> %s\n", $file->oldPath, $file->newPath);
 ```
 
 The parser recognizes file modes, creation, deletion, rename, copy, similarity,
-and index headers. It preserves no-trailing-newline markers. See
-[Errors](errors.md) for malformed hunks and binary patch markers.
+and index headers. It preserves no-trailing-newline markers. A malformed header, hunk
+count, edit line or newline marker raises `ParseException`. Get a fresh
+copy of the complete patch before retrying. Binary markers raise
+`BinaryInputException`. The patch also has to fit the byte limit.
 
 ## Apply a single-file patch
 
@@ -120,7 +122,10 @@ Use `applyBundle(array $files, DiffBundle $bundle): array` for multiple files. T
 
 The method handles modifications, renames, creations from `/dev/null`, and
 deletions to `/dev/null`. The library returns updated content but never writes
-it to disk. Missing paths and unmatched hunks are covered in [Errors](errors.md).
+it to disk. Supply every old path in the input map. When a hunk does
+not match, `PatchApplyException::hunkIndex` gives its zero-based index.
+Check the source revision and regenerate the patch against that revision
+before writing any changes.
 
 ## Round trip
 

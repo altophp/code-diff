@@ -38,7 +38,14 @@ echo count($result->hunks())." changed region(s)\n";
 `compare()` throws `SizeLimitException` when either input exceeds the configured
 limit and `BinaryInputException` when an input appears to contain binary data.
 Binary detection checks null bytes and excessive control characters near the
-beginning of the input. See [Errors](errors.md) before retrying a rejected input.
+beginning of the input. For large inputs, compare smaller units or
+raise the byte limit after checking memory use. For binary data, decode the
+input as text if the format allows it or use a binary comparison tool.
+
+`contextLines()` accepts zero or more lines and `maxBytes()` takes a
+positive integer. Both throw `InvalidArgumentException` for values outside
+those ranges. Catch `CodeDiffExceptionInterface` at the command or request
+boundary to handle package exceptions together.
 
 ## Inspect the result
 

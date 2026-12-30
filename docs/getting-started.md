@@ -36,4 +36,4 @@ the diff result.
 `Diff::build()` creates an immutable builder. Each configuration method returns a new instance, so a configured builder can be reused safely.
 
 Next, configure [diffing](diffing.md), select another [renderer](rendering.md),
-exchange unified [formats](formats.md), or handle [errors](errors.md).
+or exchange unified [patches](formats.md).

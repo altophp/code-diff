@@ -359,7 +359,6 @@ $file->headers['index'];  // 'index abcdef..123456 100644'
 - [Diffing](docs/diffing.md): configure comparisons, inspect results, and select an engine.
 - [Rendering](docs/rendering.md): produce unified text, HTML, JSON, or ANSI output.
 - [Formats](docs/formats.md): emit, parse, and apply unified patches.
-- [Errors](docs/errors.md): recover from rejected inputs and patches.
 - [Complete documentation](docs/index.md): review the package scope and every guide.
 
 ## Contributing
