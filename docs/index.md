@@ -19,7 +19,6 @@ $output = (new UnifiedRenderer('old.txt', 'new.txt'))->render($result);
 - [Diffing](diffing.md): configure comparisons, inspect results, and select an engine.
 - [Rendering](rendering.md): produce unified text, HTML, JSON, or ANSI output.
 - [Formats](formats.md): emit, parse, and apply single-file or multi-file patches.
-- [Errors](errors.md): recover from rejected inputs and patches.
 
 The package rejects binary input. It does not read or write files, invoke Git,
 or resolve patch conflicts automatically.
